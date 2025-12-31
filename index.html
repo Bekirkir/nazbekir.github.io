@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yeni Yıl Aşkımız</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+
+body {
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  overflow: hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.page {
+  position:absolute;
+  width:90%;
+  max-width:700px;
+  min-height:400px;
+  background: rgba(255,255,255,0.85);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  padding:40px;
+  text-align:center;
+  opacity:0;
+  transform:scale(0.9);
+  transition:0.6s ease;
+  pointer-events:none;
+}
+
+.page.active {
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+  pointer-events:auto;
+}
+
+h1, h2 {
+  color:#c2185b;
+  margin-bottom:20px;
+}
+
+p {
+  font-size:1.3em;
+  line-height:1.7;
+  color:#444;
+}
+
+input {
+  padding:12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  width:200px;
+  font-size:1.1em;
+  text-align:center;
+  margin-top:20px;
+}
+
+button {
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#c2185b;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover {
+  background:#ad1457;
+  transform:scale(1.05);
+}
+
+.error {
+  color:#c2185b;
+  margin-top:15px;
+  font-size:1em;
+}
+
+/* Kalp Kar Taneleri */
+.heart {
+  position:absolute;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="page active" id="login">
+  <h1>💖 Kalbime Giriş 💖</h1>
+  <p>Bu sayfa sadece aşkım için...<br>Şifreyi girer misin? 🤍</p>
+  <input type="password" id="pass" placeholder="Şifre">
+  <br>
+  <button onclick="checkPass()">Giriş Yap 💌</button>
+  <div class="error" id="error"></div>
+</div>
+
+<div class="page" id="page1">
+  <h1>🎄 Mutlu Yıllar Aşkım 🎄</h1>
+  <p>
+  NAZ Sevgilim<br>
+  SENİİ ÇOK SEVİYORUM AŞKIM<br>
+  İYİKİ VARSIN BİR TANEM<br>
+  YENİ YILIN KUTLU OLSUN BALIM
+  </p>
+  <button onclick="nextPage()">Devam Et 💖</button>
+</div>
+
+<div class="page" id="page2">
+  <h2>❄️ Yeni Yıl Şiirimiz ❄️</h2>
+  <p>
+  Naz adın dudaklarımda bir dua gibi,<br>
+  Kalbim seninle dolu, sevdanın rengi gibi.<br>
+  Bu yeni yılda da elin elimde olsun,<br>
+  Aşkımız daima sonsuz olsun...
+  </p>
+  <button onclick="nextPage()">Devam Et 🤍</button>
+</div>
+
+<div class="page" id="page3">
+  <h2>💌 Sonsuzluk Mesajı 💌</h2>
+  <p>
+  balım seni çok seviyorum umarım sonsuza kadar sevgili oluruz yeni yılın kutlu olsun hayatım 🤍🤍
+  </p>
+  <button onclick="restart()">Başa Dön 🔁</button>
+</div>
+
+<script>
+let current = 1;
+const correctPass = "2309";
+
+function checkPass(){
+  const input = document.getElementById("pass").value;
+  const error = document.getElementById("error");
+
+  if(input === correctPass){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+  } else {
+    error.innerHTML = "Bu şifre kalbime uymadı... tekrar dene aşkım 💔";
+  }
+}
+
+function nextPage() {
+  document.getElementById("page"+current).classList.remove("active");
+  current++;
+  if(current > 3) current = 1;
+  document.getElementById("page"+current).classList.add("active");
+}
+
+function restart() {
+  document.getElementById("page"+current).classList.remove("active");
+  current = 1;
+  document.getElementById("page"+current).classList.add("active");
+}
+
+/* Kalp oluştur */
+for(let i=0;i<30;i++){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
